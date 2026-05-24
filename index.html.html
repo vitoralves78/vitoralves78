@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina · Semi Joias</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #9a7c5c;
+      --gold-dark: #7d6347;
+      --gold-light: #f5ede3;
+      --text: #1a1a18;
+      --text-muted: #6b6b67;
+      --text-faint: #a8a8a4;
+      --bg: #ffffff;
+      --bg-soft: #faf9f7;
+      --border: rgba(0,0,0,0.10);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─── */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; height: 56px;
+    }
+    .topbar-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px; font-weight: 300; letter-spacing: 0.04em;
+      text-decoration: none; color: var(--text);
+    }
+    .topbar-brand em { font-style: italic; color: var(--gold); }
+    .topbar-nav { display: flex; gap: 2rem; }
+    .topbar-nav a {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+    }
+    .topbar-nav a:hover { color: var(--gold); }
+    .topbar-actions { display: flex; gap: 1rem; align-items: center; }
+    .topbar-actions button {
+      background: none; border: none; cursor: pointer;
+      color: var(--text-muted); font-size: 20px; display: flex; align-items: center;
+      transition: color 0.2s;
+    }
+    .topbar-actions button:hover { color: var(--gold); }
+
+    /* ─── HERO ─── */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr;
+      min-height: 520px; border-bottom: 0.5px solid var(--border);
+    }
+    .hero-left {
+      padding: 5rem 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-eyebrow {
+      font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 60px; font-weight: 300; line-height: 1.05;
+      color: var(--text);
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-desc {
+      font-size: 14px; color: var(--text-muted); margin-top: 1.5rem;
+      max-width: 360px; line-height: 1.8;
+    }
+    .hero-ctas { display: flex; gap: 1rem; margin-top: 2.5rem; align-items: center; }
+    .btn-gold {
+      padding: 12px 32px; font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; background: var(--gold); color: #fff;
+      border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s; text-decoration: none; display: inline-block;
+    }
+    .btn-gold:hover { background: var(--gold-dark); }
+    .btn-outline {
+      padding: 12px 32px; font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; background: none; color: var(--text);
+      border: 0.5px solid var(--border); cursor: pointer;
+      font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .hero-right {
+      background: var(--gold-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 120px; position: relative; overflow: hidden;
+    }
+    .hero-right::before {
+      content: '';
+      position: absolute; width: 320px; height: 320px;
+      border-radius: 50%;
+      border: 0.5px solid rgba(154,124,92,0.2);
+    }
+    .hero-right::after {
+      content: '';
+      position: absolute; width: 240px; height: 240px;
+      border-radius: 50%;
+      border: 0.5px solid rgba(154,124,92,0.3);
+    }
+
+    /* ─── STRIP ─── */
+    .strip {
+      display: flex; justify-content: center; gap: 4rem;
+      padding: 1.2rem 3rem; border-bottom: 0.5px solid var(--border);
+      background: var(--bg-soft);
+    }
+    .strip-item {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .strip-item svg { width: 16px; height: 16px; stroke: var(--gold); fill: none; stroke-width: 1.5; }
+
+    /* ─── SECTION WRAPPER ─── */
+    .section { padding: 4rem 3rem; }
+    .section-header { margin-bottom: 2.5rem; }
+    .section-label {
+      font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px; font-weight: 300; color: var(--text);
+    }
+    .section-title em { font-style: italic; }
+
+    /* ─── CATEGORIAS ─── */
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 0.5px solid var(--border);
+    }
+    .cat-item {
+      padding: 2.5rem 1.5rem; text-align: center;
+      border-right: 0.5px solid var(--border);
+      cursor: pointer; transition: background 0.2s;
+      text-decoration: none; color: inherit; display: block;
+    }
+    .cat-item:last-child { border-right: none; }
+    .cat-item:hover { background: var(--bg-soft); }
+    .cat-icon { font-size: 32px; margin-bottom: 1rem; }
+    .cat-name {
+      font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text); margin-bottom: 4px;
+    }
+    .cat-count { font-size: 12px; color: var(--text-faint); }
+
+    /* ─── PRODUTOS ─── */
+    .prod-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .prod-card { cursor: pointer; }
+    .prod-img {
+      width: 100%; aspect-ratio: 1;
+      background: var(--bg-soft);
+      border: 0.5px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 64px; position: relative; margin-bottom: 1rem;
+      overflow: hidden; transition: background 0.3s;
+    }
+    .prod-card:hover .prod-img { background: var(--gold-light); }
+    .prod-badge {
+      position: absolute; top: 12px; left: 12px;
+      font-size: 9px; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 4px 10px; background: var(--gold); color: #fff;
+    }
+    .prod-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 400; color: var(--text);
+    }
+    .prod-mat {
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--text-faint); margin-top: 4px;
+    }
+    .prod-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 10px;
+    }
+    .prod-price { font-size: 15px; font-weight: 500; color: var(--gold); }
+    .prod-add {
+      font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--text-muted); border: none; background: none;
+      cursor: pointer; font-family: 'DM Sans', sans-serif;
+      padding: 6px 0; border-bottom: 0.5px solid transparent;
+      transition: all 0.2s;
+    }
+    .prod-add:hover { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* ─── BANNER MEIO ─── */
+    .mid-banner {
+      background: var(--gold-light);
+      display: grid; grid-template-columns: 1fr 1fr;
+      border-top: 0.5px solid var(--border);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .mid-banner-text {
+      padding: 4rem;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .mid-banner-visual {
+      display: flex; align-items: center; justify-content: center;
+      font-size: 100px; padding: 3rem;
+    }
+
+    /* ─── NEWSLETTER ─── */
+    .newsletter {
+      padding: 4rem 3rem; text-align: center;
+      border-top: 0.5px solid var(--border);
+      background: var(--bg-soft);
+    }
+    .newsletter-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px; font-weight: 300; margin-bottom: 0.5rem;
+    }
+    .newsletter-title em { font-style: italic; color: var(--gold); }
+    .newsletter-sub {
+      font-size: 13px; color: var(--text-muted); margin-bottom: 2rem;
+    }
+    .newsletter-form {
+      display: flex; max-width: 440px; margin: 0 auto; gap: 0;
+    }
+    .newsletter-form input {
+      flex: 1; padding: 12px 16px; font-size: 13px;
+      border: 0.5px solid var(--border); border-right: none;
+      background: var(--bg); font-family: 'DM Sans', sans-serif;
+      outline: none; color: var(--text);
+    }
+    .newsletter-form input:focus { border-color: var(--gold); }
+    .newsletter-form button {
+      padding: 12px 24px; font-size: 11px; letter-spacing: 0.18em;
+      text-transform: uppercase; background: var(--gold); color: #fff;
+      border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      transition: background 0.2s; white-space: nowrap;
+    }
+    .newsletter-form button:hover { background: var(--gold-dark); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 3rem; display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+    }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 300; margin-bottom: 0.75rem;
+    }
+    .footer-brand-name em { font-style: italic; color: var(--gold); }
+    .footer-desc { font-size: 13px; color: var(--text-muted); line-height: 1.8; }
+    .footer-socials { display: flex; gap: 1rem; margin-top: 1.5rem; }
+    .footer-socials a {
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+    }
+    .footer-socials a:hover { color: var(--gold); }
+    .footer-col h4 {
+      font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--text); margin-bottom: 1.2rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul li a {
+      font-size: 13px; color: var(--text-muted); text-decoration: none; transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 0.5px solid var(--border);
+      padding: 1.25rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { font-size: 11px; color: var(--text-faint); letter-spacing: 0.06em; }
+
+    /* ─── RESPONSIVO ─── */
+    @media (max-width: 768px) {
+      .topbar { padding: 0 1.5rem; }
+      .topbar-nav { display: none; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { min-height: 260px; font-size: 80px; }
+      .hero-left { padding: 3rem 1.5rem; }
+      .hero-title { font-size: 42px; }
+      .strip { flex-wrap: wrap; gap: 1.5rem; padding: 1rem 1.5rem; }
+      .section { padding: 3rem 1.5rem; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .cat-item { border-right: 0.5px solid var(--border) !important; }
+      .cat-item:nth-child(2n) { border-right: none !important; }
+      .cat-item:nth-child(1), .cat-item:nth-child(2) { border-bottom: 0.5px solid var(--border); }
+      .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      .mid-banner { grid-template-columns: 1fr; }
+      .mid-banner-visual { display: none; }
+      footer { grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem 1.5rem; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; padding: 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header class="topbar">
+    <a href="#" class="topbar-brand">Lumi<em>na</em></a>
+    <nav class="topbar-nav">
+      <a href="#categorias">Categorias</a>
+      <a href="#produtos">Novidades</a>
+      <a href="#">Colares</a>
+      <a href="#">Anéis</a>
+      <a href="#">Brincos</a>
+      <a href="#">Pulseiras</a>
+      <a href="#">Sobre</a>
+    </nav>
+    <div class="topbar-actions">
+      <button title="Buscar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+        </svg>
+      </button>
+      <button title="Sacola">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Coleção 2026 · Chegou</p>
+      <h1 class="hero-title">Peças que<br><em>contam a</em><br>sua história</h1>
+      <p class="hero-desc">Semi joias banhadas a ouro 18k, criadas com cuidado para durar e para se destacar em cada momento especial da sua vida.</p>
+      <div class="hero-ctas">
+        <a href="#produtos" class="btn-gold">Ver coleção</a>
+        <a href="#categorias" class="btn-outline">Explorar</a>
+      </div>
+    </div>
+    <div class="hero-right">✦</div>
+  </section>
+
+  <!-- STRIP DE BENEFÍCIOS -->
+  <div class="strip">
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      Frete grátis acima de R$200
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Garantia de 1 ano
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Atendimento via WhatsApp
+    </div>
+    <div class="strip-item">
+      <svg viewBox="0 0 24 24"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><path d="M12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+      Embalagem presente grátis
+    </div>
+  </div>
+
+  <!-- CATEGORIAS -->
+  <section class="section" id="categorias">
+    <div class="section-header">
+      <p class="section-label">Explore</p>
+      <h2 class="section-title">Nossas <em>categorias</em></h2>
+    </div>
+    <div class="cat-grid">
+      <a href="#" class="cat-item">
+        <div class="cat-icon">📿</div>
+        <div class="cat-name">Colares</div>
+        <div class="cat-count">24 peças</div>
+      </a>
+      <a href="#" class="cat-item">
+        <div class="cat-icon">💍</div>
+        <div class="cat-name">Anéis</div>
+        <div class="cat-count">18 peças</div>
+      </a>
+      <a href="#" class="cat-item">
+        <div class="cat-icon">✨</div>
+        <div class="cat-name">Brincos</div>
+        <div class="cat-count">32 peças</div>
+      </a>
+      <a href="#" class="cat-item">
+        <div class="cat-icon">⌚</div>
+        <div class="cat-name">Pulseiras</div>
+        <div class="cat-count">15 peças</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- PRODUTOS EM DESTAQUE -->
+  <section class="section" id="produtos" style="border-top: 0.5px solid var(--border);">
+    <div class="section-header">
+      <p class="section-label">Destaques da semana</p>
+      <h2 class="section-title">Peças <em>mais amadas</em></h2>
+    </div>
+    <div class="prod-grid">
+
+      <div class="prod-card">
+        <div class="prod-img">
+          <span class="prod-badge">Novo</span>
+          🌙
+        </div>
+        <div class="prod-name">Colar Luna</div>
+        <div class="prod-mat">Ouro 18k · Zircônia branca</div>
+        <div class="prod-footer">
+          <span class="prod-price">R$ 189,00</span>
+          <button class="prod-add">+ Adicionar</button>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img">
+          <span class="prod-badge">Top venda</span>
+          💫
+        </div>
+        <div class="prod-name">Anel Étoile</div>
+        <div class="prod-mat">Ouro 18k · Pedra natural</div>
+        <div class="prod-footer">
+          <span class="prod-price">R$ 149,00</span>
+          <button class="prod-add">+ Adicionar</button>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img">
+          ✦
+        </div>
+        <div class="prod-name">Brinco Stella</div>
+        <div class="prod-mat">Ouro 18k · Pérola</div>
+        <div class="prod-footer">
+          <span class="prod-price">R$ 129,00</span>
+          <button class="prod-add">+ Adicionar</button>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img">
+          🌿
+        </div>
+        <div class="prod-name">Pulseira Vigne</div>
+        <div class="prod-mat">Ouro 18k · Detalhes em folha</div>
+        <div class="prod-footer">
+          <span class="prod-price">R$ 165,00</span>
+          <button class="prod-add">+ Adicionar</button>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img">
+          <span class="prod-badge">Exclusivo</span>
+          🌸
+        </div>
+        <div class="prod-name">Colar Flore</div>
+        <div class="prod-mat">Ouro 18k · Esmalte rosé</div>
+        <div class="prod-footer">
+          <span class="prod-price">R$ 219,00</span>
+          <button class="prod-add">+ Adicionar</button>
+        </div>
+      </div>
+
+      <div class="prod-card">
+        <div class="prod-img">
+          🔮
+        </div>
+        <div class="prod-name">Anel Celeste</div>
+        <div class="prod-mat">Ouro 18k · Cristal violeta</div>
+        <div class="prod-footer">
+          <span class="prod-price">R$ 159,00</span>
+          <button class="prod-add">+ Adicionar</button>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top: 3rem;">
+      <a href="#" class="btn-outline">Ver todos os produtos</a>
+    </div>
+  </section>
+
+  <!-- BANNER MEIO -->
+  <div class="mid-banner">
+    <div class="mid-banner-text">
+      <p class="section-label">Nossa promessa</p>
+      <h2 class="section-title" style="font-size: 36px;">Semi joias com<br><em>alma e qualidade</em></h2>
+      <p style="font-size: 14px; color: var(--text-muted); margin-top: 1.2rem; line-height: 1.8; max-width: 400px;">
+        Cada peça da Lumina passa por um rigoroso processo de seleção. Usamos banho de ouro 18k de alta espessura, garantindo durabilidade e brilho que duram.
+      </p>
+      <a href="#" class="btn-gold" style="margin-top: 2rem; width: fit-content;">Conheça nossa história</a>
+    </div>
+    <div class="mid-banner-visual">💎</div>
+  </div>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <p class="section-label" style="margin-bottom: 0.5rem;">Fique por dentro</p>
+    <h2 class="newsletter-title">Novidades e <em>ofertas exclusivas</em></h2>
+    <p class="newsletter-sub">Cadastre seu e-mail e receba 10% de desconto na primeira compra.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="seu@email.com" />
+      <button type="submit">Quero desconto</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-brand-name">Lumi<em>na</em></div>
+      <p class="footer-desc">Semi joias banhadas a ouro 18k. Elegância e sofisticação para cada momento da sua vida.</p>
+      <div class="footer-socials">
+        <a href="#">Instagram</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">Pinterest</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Loja</h4>
+      <ul>
+        <li><a href="#">Novidades</a></li>
+        <li><a href="#">Colares</a></li>
+        <li><a href="#">Anéis</a></li>
+        <li><a href="#">Brincos</a></li>
+        <li><a href="#">Pulseiras</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ajuda</h4>
+      <ul>
+        <li><a href="#">Como comprar</a></li>
+        <li><a href="#">Frete e entrega</a></li>
+        <li><a href="#">Trocas e devoluções</a></li>
+        <li><a href="#">Cuidados com as peças</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="#">WhatsApp</a></li>
+        <li><a href="#">E-mail</a></li>
+        <li><a href="#">Instagram</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2026 Lumina Semi Joias · Todos os direitos reservados</p>
+    <p>Desenvolvido com ✦ e cuidado</p>
+  </div>
+
+</body>
+</html>
